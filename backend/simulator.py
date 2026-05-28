@@ -38,7 +38,16 @@ class ClusterSimulator:
                 network_wait * 0.1
             )
 
-            node.increment_heartbeat()
+            packet_drop = (
+                random.random()
+                < node.packet_loss
+            )
+
+            if not packet_drop:
+
+                node.increment_heartbeat()
+
+                node.update_last_seen()
 
             current_time = time.time()
 
@@ -81,10 +90,6 @@ class ClusterSimulator:
 
                 node.status = "FAILED"
 
-            if node.status != "FAILED":
-
-                node.update_last_seen()
-
     def fail_random_node(self):
 
         active_nodes = [
@@ -119,4 +124,3 @@ class ClusterSimulator:
 
             "events": self.logger.get_events()
         }
-    

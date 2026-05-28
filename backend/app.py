@@ -1,4 +1,4 @@
-from flask import Flask, render_template, jsonify
+from flask import Flask, render_template, jsonify, request
 import time
 from threading import Thread
 
@@ -32,6 +32,34 @@ def fail_node():
 
     return {
         "message": "Random node failed"
+    }
+@app.route("/stress", methods=["POST"])
+def stress():
+
+    data = request.json
+
+    latency = int(
+        data.get("latency", 50)
+    )
+
+    packet_loss = float(
+        data.get("packet_loss", 0.1)
+    )
+
+    network_delay = int(
+        data.get("network_delay", 2)
+    )
+
+    for node in simulator.nodes:
+
+        node.latency = latency
+
+        node.packet_loss = packet_loss
+
+        node.network_delay = network_delay
+
+    return {
+        "message": "Network stress updated"
     }
 
 def background_simulation():
