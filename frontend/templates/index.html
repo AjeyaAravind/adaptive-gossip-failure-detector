@@ -1,10 +1,20 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
 
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
     <title>
-        Adaptive Gossip Failure Detector
+
+        Adaptive Distributed Systems
+        Resilience Analysis Platform
+
     </title>
 
     <link
@@ -18,135 +28,1069 @@
 
 <body>
 
-    <div class="header">
+<div class="app-container">
 
-        <h1>
-            Adaptive Gossip Failure Detector
-        </h1>
+    <!-- ===================================== -->
+    <!-- LEFT SIDEBAR                          -->
+    <!-- ===================================== -->
 
-        <p>
-            Real-Time Distributed Systems Monitoring
-        </p>
+    <aside class="sidebar">
 
-    </div>
+        <div class="logo-section">
 
-    <div class="metrics-container">
+            <div class="logo-circle">
 
-        <div class="metric-card">
-            <h3>Total Nodes</h3>
-            <p id="total-nodes">0</p>
-        </div>
+                DS
 
-        <div class="metric-card">
-            <h3>Alive Nodes</h3>
-            <p id="alive-nodes">0</p>
-        </div>
+            </div>
 
-        <div class="metric-card">
-            <h3>Failed Nodes</h3>
-            <p id="failed-nodes">0</p>
-        </div>
+            <div>
 
-        <div class="metric-card">
-            <h3>Suspect Nodes</h3>
-            <p id="suspect-nodes">0</p>
-        </div>
+                <h2>
 
-    </div>
+                    ADRAP
 
-    <div class="controls">
+                </h2>
 
-        <button onclick="injectFailure()">
-            Inject Failure
-        </button>
+                <span>
 
-        <div class="slider-group">
+                    Version 2.0
 
-            <label>
-                Latency:
-                <span id="latency-value">
-                    50
                 </span>
-            </label>
 
-            <input
-                type="range"
-                id="latency-slider"
-                min="10"
-                max="300"
-                value="50"
-            >
+            </div>
 
         </div>
 
-        <div class="slider-group">
 
-            <label>
-                Packet Loss:
-                <span id="packet-value">
-                    0.1
+        <div class="sidebar-section">
+
+            <p class="sidebar-heading">
+
+                PLATFORM STATUS
+
+            </p>
+
+            <div class="status-card">
+
+                <span>
+
+                    Cluster
+
                 </span>
-            </label>
 
-            <input
-                type="range"
-                id="packet-slider"
-                min="0"
-                max="1"
-                step="0.01"
-                value="0.1"
-            >
+                <strong id="cluster-health">
 
-        </div>
+                    HEALTHY
 
-        <div class="slider-group">
+                </strong>
 
-            <label>
-                Network Delay:
-                <span id="delay-value">
-                    2
+            </div>
+
+            <div class="status-card">
+
+                <span>
+
+                    Experiment
+
                 </span>
-            </label>
 
-            <input
-                type="range"
-                id="delay-slider"
-                min="1"
-                max="10"
-                value="2"
-            >
+                <strong id="experiment-status">
 
-        </div>
+                    IDLE
 
-        <button onclick="applyStress()">
-            Apply Stress
-        </button>
+                </strong>
 
-    </div>
+            </div>
 
-    <div id="cluster-container">
+            <div class="status-card">
 
-    </div>
+                <span>
 
-    <div class="charts-container">
+                    Scenario
 
-        <div class="chart-card">
+                </span>
 
-            <canvas id="statusChart">
+                <strong>
 
-            </canvas>
+                    Default
+
+                </strong>
+
+            </div>
 
         </div>
 
-    </div>
 
-    <h2>Event Feed</h2>
 
-    <div id="event-feed">
+        <div class="sidebar-section">
 
-    </div>
+            <p class="sidebar-heading">
 
-    <script src="/static/script.js"></script>
+                QUICK ACTIONS
+
+            </p>
+
+            <button onclick="injectFailure()">
+
+                Inject Failure
+
+            </button>
+
+            <button onclick="recoverNode()">
+
+                Recover Node
+
+            </button>
+
+            <button onclick="partitionNetwork()">
+
+                Partition
+
+            </button>
+
+            <button onclick="healNetwork()">
+
+                Heal Network
+
+            </button>
+
+        </div>
+
+    </aside>
+
+
+
+    <!-- ===================================== -->
+    <!-- MAIN CONTENT                          -->
+    <!-- ===================================== -->
+
+    <main class="main-content">
+
+        <header class="dashboard-header">
+
+            <div>
+
+                <h1>
+
+                    Adaptive Distributed Systems
+                    Resilience Analysis Platform
+
+                </h1>
+
+                <p>
+
+                    Real-Time Gossip Analytics,
+                    Failure Detection,
+                    Network Partition Simulation,
+                    Cluster Observability
+
+                </p>
+
+            </div>
+
+
+            <div class="header-badges">
+
+                <div class="badge">
+
+                    <span>
+
+                        Nodes
+
+                    </span>
+
+                    <strong id="total-nodes">
+
+                        0
+
+                    </strong>
+
+                </div>
+
+                <div class="badge">
+
+                    <span>
+
+                        Health
+
+                    </span>
+
+                    <strong id="convergence-rate">
+
+                        100%
+
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+
+
+        <!-- ===================================== -->
+        <!-- EXPERIMENT CENTER                     -->
+        <!-- ===================================== -->
+
+        <section class="experiment-panel">
+
+            <div class="panel-title">
+
+                <h2>
+
+                    Experiment Center
+
+                </h2>
+
+                <span>
+
+                    Real-Time Control
+
+                </span>
+
+            </div>
+
+            <div class="experiment-grid">
+
+                <div class="experiment-card">
+
+                    <h3>
+
+                        Status
+
+                    </h3>
+
+                    <p id="experiment-running">
+
+                        Idle
+
+                    </p>
+
+                </div>
+
+                <div class="experiment-card">
+
+                    <h3>
+
+                        Elapsed
+
+                    </h3>
+
+                    <p id="experiment-elapsed">
+
+                        0 s
+
+                    </p>
+
+                </div>
+
+                <div class="experiment-card">
+
+                    <h3>
+
+                        Progress
+
+                    </h3>
+
+                    <progress
+
+                        id="experiment-progress"
+
+                        max="100"
+
+                        value="0"
+
+                    >
+
+                    </progress>
+
+                </div>
+
+            </div>
+
+
+            <div class="experiment-buttons">
+
+                <button
+                    onclick="startExperiment()"
+                >
+
+                    ▶ Start Experiment
+
+                </button>
+
+                <button
+                    onclick="stopExperiment()"
+                >
+
+                    ■ Stop Experiment
+
+                </button>
+
+            </div>
+
+        </section>
+
+
+
+
+        <!-- ===================================== -->
+        <!-- METRICS GRID                          -->
+        <!-- ===================================== -->
+
+        <section class="metrics-grid">
+            <div class="metric-card">
+
+                <div class="metric-icon alive"></div>
+
+                <div class="metric-info">
+
+                    <span>Alive Nodes</span>
+
+                    <h2 id="alive-nodes">0</h2>
+
+                </div>
+
+            </div>
+
+            <div class="metric-card">
+
+                <div class="metric-icon suspect"></div>
+
+                <div class="metric-info">
+
+                    <span>Suspected Nodes</span>
+
+                    <h2 id="suspect-nodes">0</h2>
+
+                </div>
+
+            </div>
+
+            <div class="metric-card">
+
+                <div class="metric-icon failed"></div>
+
+                <div class="metric-info">
+
+                    <span>Failed Nodes</span>
+
+                    <h2 id="failed-nodes">0</h2>
+
+                </div>
+
+            </div>
+
+            <div class="metric-card">
+
+                <div class="metric-icon message"></div>
+
+                <div class="metric-info">
+
+                    <span>Total Messages</span>
+
+                    <h2 id="total-messages">0</h2>
+
+                </div>
+
+            </div>
+
+            <div class="metric-card">
+
+                <div class="metric-icon warning"></div>
+
+                <div class="metric-info">
+
+                    <span>Suspicions Raised</span>
+
+                    <h2 id="total-suspicions">0</h2>
+
+                </div>
+
+            </div>
+
+            <div class="metric-card">
+
+                <div class="metric-icon recovery"></div>
+
+                <div class="metric-info">
+
+                    <span>Recoveries</span>
+
+                    <h2 id="total-recoveries">0</h2>
+
+                </div>
+
+            </div>
+
+            <div class="metric-card">
+
+                <div class="metric-icon false"></div>
+
+                <div class="metric-info">
+
+                    <span>False Positives</span>
+
+                    <h2 id="false-positives">0</h2>
+
+                </div>
+
+            </div>
+
+            <div class="metric-card">
+
+                <div class="metric-icon convergence"></div>
+
+                <div class="metric-info">
+
+                    <span>Convergence</span>
+
+                    <h2 id="convergence-value">100%</h2>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+
+
+        <section class="stress-panel">
+
+            <div class="panel-title">
+
+                <h2>
+
+                    Network Stress Controls
+
+                </h2>
+
+                <span>
+
+                    Simulate adverse network conditions
+
+                </span>
+
+            </div>
+
+            <div class="slider-grid">
+
+                <div class="slider-card">
+
+                    <label>
+
+                        Latency
+
+                    </label>
+
+                    <span id="latency-value">
+
+                        50 ms
+
+                    </span>
+
+                    <input
+
+                        id="latency-slider"
+
+                        type="range"
+
+                        min="0"
+
+                        max="300"
+
+                        value="50"
+
+                    >
+
+                </div>
+
+
+
+                <div class="slider-card">
+
+                    <label>
+
+                        Packet Loss
+
+                    </label>
+
+                    <span id="packet-value">
+
+                        0 %
+
+                    </span>
+
+                    <input
+
+                        id="packet-slider"
+
+                        type="range"
+
+                        min="0"
+
+                        max="100"
+
+                        value="0"
+
+                    >
+
+                </div>
+
+
+
+                <div class="slider-card">
+
+                    <label>
+
+                        Network Delay
+
+                    </label>
+
+                    <span id="delay-value">
+
+                        0 ms
+
+                    </span>
+
+                    <input
+
+                        id="delay-slider"
+
+                        type="range"
+
+                        min="0"
+
+                        max="500"
+
+                        value="0"
+
+                    >
+
+                </div>
+
+            </div>
+
+            <div class="stress-actions">
+
+                <button onclick="applyStress()">
+
+                    Apply Stress Configuration
+
+                </button>
+
+                <button onclick="resetCluster()" class="secondary-action">
+
+                    Reset Cluster
+
+                </button>
+
+            </div>
+
+            <div class="scenario-row">
+                <button onclick="applyScenario('partition')">Partition Scenario</button>
+                <button onclick="applyScenario('failure')">Failure Scenario</button>
+                <button onclick="applyScenario('stress')">Stress Scenario</button>
+            </div>
+
+        </section>
+
+
+
+
+
+        <section class="topology-section">
+
+            <div class="panel-title">
+
+                <h2>
+
+                    Cluster Topology
+
+                </h2>
+
+                <span>
+
+                    Live Gossip Network Visualization
+
+                </span>
+
+            </div>
+
+            <div class="topology-wrapper">
+
+                <div class="topology-legend" aria-label="Topology legend">
+                    <span><i class="alive"></i> Alive</span>
+                    <span><i class="suspect"></i> Suspect</span>
+                    <span><i class="failed"></i> Failed</span>
+                    <span><i class="partition"></i> Partition boundary</span>
+                </div>
+
+                <svg
+
+                    id="topology-svg"
+
+                    width="100%"
+
+                    height="600"
+
+                >
+
+                </svg>
+
+            </div>
+
+        </section>
+
+
+
+
+
+        <section class="dashboard-row">
+
+            <div class="panel half">
+
+                <div class="panel-title">
+
+                    <h2>
+
+                        Cluster Nodes
+
+                    </h2>
+
+                    <span>
+
+                        Live Membership Table
+
+                    </span>
+
+                </div>
+
+                <div
+
+                    id="cluster-container"
+
+                    class="cluster-grid"
+
+                >
+
+                </div>
+
+            </div>
+
+
+
+            <div class="panel half">
+
+                <div class="panel-title">
+
+                    <h2>
+
+                        Event Timeline
+
+                    </h2>
+
+                    <span>
+
+                        Latest Cluster Events
+
+                    </span>
+
+                </div>
+
+                <div
+
+                    id="event-feed"
+
+                    class="event-feed"
+
+                >
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+
+
+        <section class="charts-grid">
+            <div class="panel">
+
+                <div class="panel-title">
+
+                    <h2>
+
+                        Cluster Status Distribution
+
+                    </h2>
+
+                    <span>
+
+                        Alive • Suspect • Failed
+
+                    </span>
+
+                </div>
+
+                <div class="chart-container">
+
+                    <canvas id="statusChart" class="status-chart-container"></canvas>
+
+                </div>
+
+            </div>
+
+
+
+
+
+            <div class="panel">
+
+                <div class="panel-title">
+
+                    <h2>
+
+                        Convergence Trend
+
+                    </h2>
+
+                    <span>
+
+                        Adaptive Gossip Performance
+
+                    </span>
+
+                </div>
+
+                <div class="chart-container">
+
+                    <canvas id="convergenceChart"></canvas>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+
+
+        <section class="dashboard-row">
+
+            <div class="panel large-panel">
+
+                <div class="panel-title">
+
+                    <h2>
+
+                        Experiment Timeline
+
+                    </h2>
+
+                    <span>
+
+                        Current Scenario Execution
+
+                    </span>
+
+                </div>
+
+                <div class="timeline" id="experiment-timeline">
+
+                    <div class="timeline-step" data-trigger="0">
+
+                        <div class="timeline-circle active"></div>
+
+                        <div>
+
+                            <h4>
+
+                                Cluster Initialization
+
+                            </h4>
+
+                            <p>
+
+                                Create gossip membership and initialize heartbeat tables.
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="timeline-step" data-trigger="10">
+
+                        <div class="timeline-circle"></div>
+
+                        <div>
+
+                            <h4>
+
+                                Failure Injection
+
+                            </h4>
+
+                            <p>
+
+                                Inject node crash and monitor suspicion propagation.
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="timeline-step" data-trigger="20">
+
+                        <div class="timeline-circle"></div>
+
+                        <div>
+
+                            <h4>
+
+                                Network Partition
+
+                            </h4>
+
+                            <p>
+
+                                Simulate communication partition and adaptive timeout adjustment.
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="timeline-step" data-trigger="40">
+
+                        <div class="timeline-circle"></div>
+
+                        <div>
+
+                            <h4>
+
+                                Partition Healed
+
+                            </h4>
+
+                            <p>
+
+                                Restore communication between both sides of the cluster.
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="timeline-step" data-trigger="50">
+
+                        <div class="timeline-circle"></div>
+
+                        <div>
+
+                            <h4>
+
+                                Recovery
+
+                            </h4>
+
+                            <p>
+
+                                Restore failed nodes and measure convergence.
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+
+
+            <div class="panel side-panel">
+
+                <div class="panel-title">
+
+                    <h2>
+
+                        Cluster Summary
+
+                    </h2>
+
+                    <span>
+
+                        Live Analytics
+
+                    </span>
+
+                </div>
+
+                <div class="summary-grid">
+
+                    <div class="summary-item">
+
+                        <span>
+
+                            Gossip Cycles
+
+                        </span>
+
+                        <strong id="gossip-cycles">
+
+                            0
+
+                        </strong>
+
+                    </div>
+
+
+
+                    <div class="summary-item">
+
+                        <span>
+
+                            Detection Accuracy
+
+                        </span>
+
+                        <strong id="accuracy-score">
+
+                            100%
+
+                        </strong>
+
+                    </div>
+
+
+
+                    <div class="summary-item">
+
+                        <span>
+
+                            Network Health
+
+                        </span>
+
+                        <strong id="network-health">
+
+                            Excellent
+
+                        </strong>
+
+                    </div>
+
+
+
+                    <div class="summary-item">
+
+                        <span>
+
+                            Active Partitions
+
+                        </span>
+
+                        <strong id="partition-count">
+
+                            0
+
+                        </strong>
+
+                    </div>
+
+
+
+                    <div class="summary-item">
+
+                        <span>
+
+                            Average Latency
+
+                        </span>
+
+                        <strong id="avg-latency">
+
+                            0 ms
+
+                        </strong>
+
+                    </div>
+
+
+
+                    <div class="summary-item">
+
+                        <span>
+
+                            Packet Loss
+
+                        </span>
+
+                        <strong id="packet-loss-display">
+
+                            0%
+
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+
+
+        <footer class="dashboard-footer">
+
+            <div>
+
+                Adaptive Distributed Systems Resilience Analysis Platform
+
+            </div>
+
+            <div>
+
+                Gossip Protocol • Adaptive Failure Detection • Network Stress Simulation • Real-Time Observability
+
+            </div>
+
+        </footer>
+
+    </main>
+
+</div>
+
+
+
+<script src="/static/script.js"></script>
 
 </body>
 
